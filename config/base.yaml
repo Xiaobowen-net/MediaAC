@@ -1,0 +1,79 @@
+device: cuda:0
+random_seed: 1024
+
+trainer:
+  loss_weights: [ 1.5,1.0 ]
+  epochs: 2000
+
+model:
+  type: "MediaAC"
+  params:
+    use_encoder_layers: [ 4,5,6,7,8 ]
+    use_topology_layers: [ 0,1,2 ]
+    use_memory_layers: [ 2,3,4 ]
+
+    encoder:
+      type: "resnet50"
+      weights: "ResNet50_Weights.DEFAULT"
+
+    topology:
+      type: "ConnectivityLayer"
+      in_channels: [ 1,64,256 ]
+      out_channels: [ 3,64,256 ]
+
+    memory:
+      type: "MemoryBook"
+      size: [20000,20000,20000]
+      dim: [ 512,1024,2048 ]
+      threshold: [20,40,160]
+
+    decoder:
+      layers: [ 3,4,6,3 ]
+
+optimizer:
+  type: "AdamW"
+  params:
+    lr: 0.005
+    betas: [ 0.9,0.99 ]
+
+loss_fn:
+  type: ["TopoloyLoss","SSIMLoss"]
+  SSIMLoss:
+    size: 11
+    sigma: 1.5
+    C1: 0.0001
+    C2: 0.0009
+
+anomaly_score_fn:
+  type: ["PerceptualLoss","TopoloyLoss"]
+
+dataset:
+  type: "ZhangLab"
+  train:
+    root_dir: "/root/autodl-tmp/chestxray"
+    transforms:
+      - resize:
+          height: 256
+          width: 256
+      - to_tensor:
+    train_mode: True
+  valid:
+    root_dir: "/root/autodl-tmp/chestxray"
+    transforms:
+      - resize:
+          height: 256
+          width: 256
+      - to_tensor:
+    train_mode: False
+
+dataloader:
+  train:
+    batch_size: 16
+    shuffle: true
+  valid:
+    batch_size: 1
+    shuffle: false
+
+logger:
+  dir: "/root/autodl-tmp/log"
+  filename: "tpl&ssim_loss"

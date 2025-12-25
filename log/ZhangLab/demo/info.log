@@ -1,0 +1,117 @@
+2024-11-11 20:13:22.173 | INFO     | util.logger:_log_configuration:34 - | device: cuda:0
+2024-11-11 20:13:22.173 | INFO     | util.logger:_log_configuration:34 - | trainer.random_seed: 1024
+2024-11-11 20:13:22.173 | INFO     | util.logger:_log_configuration:34 - | trainer.loss_weights: [1.5, 1.0]
+2024-11-11 20:13:22.174 | INFO     | util.logger:_log_configuration:34 - | trainer.epochs: 500
+2024-11-11 20:13:22.174 | INFO     | util.logger:_log_configuration:34 - | model.type: MediaAC
+2024-11-11 20:13:22.174 | INFO     | util.logger:_log_configuration:34 - | model.params.use_encoder_layers: [4, 5, 6, 7, 8]
+2024-11-11 20:13:22.174 | INFO     | util.logger:_log_configuration:34 - | model.params.use_topology_layers: [0, 1, 2]
+2024-11-11 20:13:22.175 | INFO     | util.logger:_log_configuration:34 - | model.params.use_memory_layers: [2, 3, 4]
+2024-11-11 20:13:22.175 | INFO     | util.logger:_log_configuration:34 - | model.params.encoder.type: resnet50
+2024-11-11 20:13:22.176 | INFO     | util.logger:_log_configuration:34 - | model.params.encoder.weights: ResNet50_Weights.DEFAULT
+2024-11-11 20:13:22.176 | INFO     | util.logger:_log_configuration:34 - | model.params.topology.type: ConnectivityLayer
+2024-11-11 20:13:22.176 | INFO     | util.logger:_log_configuration:34 - | model.params.topology.in_channels: [1, 64, 256]
+2024-11-11 20:13:22.176 | INFO     | util.logger:_log_configuration:34 - | model.params.topology.out_channels: [3, 64, 256]
+2024-11-11 20:13:22.176 | INFO     | util.logger:_log_configuration:34 - | model.params.memory.type: MemoryBookV4_2
+2024-11-11 20:13:22.176 | INFO     | util.logger:_log_configuration:34 - | model.params.memory.size: [128, 128, 128]
+2024-11-11 20:13:22.177 | INFO     | util.logger:_log_configuration:34 - | model.params.memory.dim: [512, 1024, 2048]
+2024-11-11 20:13:22.177 | INFO     | util.logger:_log_configuration:34 - | model.params.memory.threshold: [20.0, 40.0, 160.0]
+2024-11-11 20:13:22.177 | INFO     | util.logger:_log_configuration:34 - | model.params.decoder.layers: [3, 4, 6, 3]
+2024-11-11 20:13:22.177 | INFO     | util.logger:_log_configuration:34 - | optimizer.type: AdamW
+2024-11-11 20:13:22.177 | INFO     | util.logger:_log_configuration:34 - | optimizer.params.lr: 0.001
+2024-11-11 20:13:22.178 | INFO     | util.logger:_log_configuration:34 - | optimizer.params.betas: [0.9, 0.999]
+2024-11-11 20:13:22.178 | INFO     | util.logger:_log_configuration:34 - | optimizer.params.weight_decay: 0
+2024-11-11 20:13:22.178 | INFO     | util.logger:_log_configuration:34 - | loss_fn.type: ['TopoloyLoss', 'SSIMLoss']
+2024-11-11 20:13:22.178 | INFO     | util.logger:_log_configuration:34 - | loss_fn.SSIMLoss.size: 11
+2024-11-11 20:13:22.178 | INFO     | util.logger:_log_configuration:34 - | loss_fn.SSIMLoss.sigma: 1.5
+2024-11-11 20:13:22.178 | INFO     | util.logger:_log_configuration:34 - | loss_fn.SSIMLoss.C1: 0.0001
+2024-11-11 20:13:22.179 | INFO     | util.logger:_log_configuration:34 - | loss_fn.SSIMLoss.C2: 0.0009
+2024-11-11 20:13:22.179 | INFO     | util.logger:_log_configuration:34 - | anomaly_score_fn.type: ['PerceptualLoss', 'TopoloyLoss']
+2024-11-11 20:13:22.179 | INFO     | util.logger:_log_configuration:34 - | dataset.type: ZhangLab
+2024-11-11 20:13:22.179 | INFO     | util.logger:_log_configuration:34 - | dataset.train.root_dir: D:/备份/研究生成果/0.Dataset/chestxray
+2024-11-11 20:13:22.179 | INFO     | util.logger:_log_configuration:34 - | dataset.train.transforms: [{'resize': {'height': 256, 'width': 256}}, {'to_tensor': None}]
+2024-11-11 20:13:22.179 | INFO     | util.logger:_log_configuration:34 - | dataset.train.train_mode: True
+2024-11-11 20:13:22.180 | INFO     | util.logger:_log_configuration:34 - | dataset.valid.root_dir: D:/备份/研究生成果/0.Dataset/chestxray
+2024-11-11 20:13:22.180 | INFO     | util.logger:_log_configuration:34 - | dataset.valid.transforms: [{'resize': {'height': 256, 'width': 256}}, {'to_tensor': None}]
+2024-11-11 20:13:22.180 | INFO     | util.logger:_log_configuration:34 - | dataset.valid.train_mode: False
+2024-11-11 20:13:22.180 | INFO     | util.logger:_log_configuration:34 - | dataloader.train.batch_size: 4
+2024-11-11 20:13:22.180 | INFO     | util.logger:_log_configuration:34 - | dataloader.train.shuffle: True
+2024-11-11 20:13:22.180 | INFO     | util.logger:_log_configuration:34 - | dataloader.train.num_workers: 4
+2024-11-11 20:13:22.181 | INFO     | util.logger:_log_configuration:34 - | dataloader.train.pin_memory: True
+2024-11-11 20:13:22.181 | INFO     | util.logger:_log_configuration:34 - | dataloader.valid.batch_size: 1
+2024-11-11 20:13:22.181 | INFO     | util.logger:_log_configuration:34 - | dataloader.valid.shuffle: False
+2024-11-11 20:13:22.181 | INFO     | util.logger:_log_configuration:34 - | dataloader.valid.num_workers: 4
+2024-11-11 20:13:22.181 | INFO     | util.logger:_log_configuration:34 - | dataloader.valid.pin_memory: True
+2024-11-11 20:13:22.181 | INFO     | util.logger:_log_configuration:34 - | logger.dir: D:/备份/研究生成果/experiment2/code/pythonProject/log
+2024-11-11 20:13:22.182 | INFO     | util.logger:_log_configuration:34 - | logger.filename: demo
+2024-11-11 20:13:22.188 | INFO     | dataloader.zhanglab:load_data:27 - Found 1349 images in D:/备份/研究生成果/0.Dataset/chestxray\train
+2024-11-11 20:13:22.192 | INFO     | dataloader.zhanglab:load_data:27 - Found 624 images in D:/备份/研究生成果/0.Dataset/chestxray\test
+2024-11-11 20:13:23.131 | INFO     | model.utils:__init__:1565 - MemoryBookV4_2 initialized
+2024-11-11 20:13:23.131 | INFO     | model.utils:__init__:1566 - Matrix shape 128 x 512
+2024-11-11 20:13:23.134 | INFO     | model.utils:__init__:1565 - MemoryBookV4_2 initialized
+2024-11-11 20:13:23.134 | INFO     | model.utils:__init__:1566 - Matrix shape 128 x 1024
+2024-11-11 20:13:23.137 | INFO     | model.utils:__init__:1565 - MemoryBookV4_2 initialized
+2024-11-11 20:13:23.138 | INFO     | model.utils:__init__:1566 - Matrix shape 128 x 2048
+2024-11-11 20:13:24.447 | INFO     | util.train:train:24 - | start epoch:1 train model
+2024-11-11 20:13:51.860 | INFO     | util.train:train:49 - | epoch:1 train loss: 1.7405 |
+2024-11-11 20:13:51.861 | INFO     | util.train:train:51 - | TopoloyLoss loss: 0.0015 |
+2024-11-11 20:13:51.861 | INFO     | util.train:train:51 - | SSIMLoss loss: 0.0029 |
+2024-11-11 20:13:51.861 | INFO     | util.train:train:54 - | Start epoch:1 Testing
+2024-11-11 20:14:52.473 | INFO     | util.train:train:57 - | loss: 1.90 |
+2024-11-11 20:14:52.473 | INFO     | util.train:train:57 - | auc: 1.00 |
+2024-11-11 20:14:52.473 | INFO     | util.train:train:57 - | accuracy: 1.00 |
+2024-11-11 20:14:52.473 | INFO     | util.train:train:57 - | precision: 1.00 |
+2024-11-11 20:14:52.473 | INFO     | util.train:train:57 - | f1: 1.00 |
+2024-11-11 20:14:52.474 | INFO     | util.train:train:57 - | threshold: 446.32 |
+2024-11-11 20:14:52.850 | INFO     | util.train:_save_status:115 - model_1.0_1.pth model saved inD:\备份\研究生成果\experiment2\code\pythonProject\log\ZhangLab\demo\checkpoints
+2024-11-11 20:14:52.850 | INFO     | model.utils:update:1624 - Updating embeddings...
+2024-11-11 20:14:52.866 | STATUS   | model.utils:update:1628 - threshold: 20.0
+2024-11-11 20:14:52.867 | STATUS   | model.utils:update:1629 - Updated 94 memory items
+2024-11-11 20:14:52.867 | STATUS   | model.utils:update:1630 - Update item 22 recent feature count 620441 max distance 112826.6796875
+2024-11-11 20:14:52.879 | STATUS   | model.utils:update:1633 - Max recent feature count: 620441
+2024-11-11 20:14:52.886 | STATUS   | model.utils:update:1634 - Max max distance: 112826.6796875
+2024-11-11 20:14:52.922 | INFO     | model.utils:update:1624 - Updating embeddings...
+2024-11-11 20:14:52.923 | STATUS   | model.utils:update:1628 - threshold: 40.0
+2024-11-11 20:14:52.923 | STATUS   | model.utils:update:1629 - Updated 114 memory items
+2024-11-11 20:14:52.924 | STATUS   | model.utils:update:1630 - Update item 68 recent feature count 112930 max distance 25296.857421875
+2024-11-11 20:14:52.933 | STATUS   | model.utils:update:1633 - Max recent feature count: 112930
+2024-11-11 20:14:52.944 | STATUS   | model.utils:update:1634 - Max max distance: 32078.90625
+2024-11-11 20:14:52.982 | INFO     | model.utils:update:1624 - Updating embeddings...
+2024-11-11 20:14:52.983 | STATUS   | model.utils:update:1628 - threshold: 160.0
+2024-11-11 20:14:52.983 | STATUS   | model.utils:update:1629 - Updated 122 memory items
+2024-11-11 20:14:52.983 | STATUS   | model.utils:update:1630 - Update item 41 recent feature count 19416 max distance 8676.646484375
+2024-11-11 20:14:52.998 | STATUS   | model.utils:update:1633 - Max recent feature count: 19416
+2024-11-11 20:14:53.003 | STATUS   | model.utils:update:1634 - Max max distance: 8877.578125
+2024-11-11 20:14:53.046 | INFO     | util.train:train:24 - | start epoch:2 train model
+2024-11-11 20:15:18.684 | INFO     | util.train:train:49 - | epoch:2 train loss: 1.7425 |
+2024-11-11 20:15:18.684 | INFO     | util.train:train:51 - | TopoloyLoss loss: 0.0015 |
+2024-11-11 20:15:18.684 | INFO     | util.train:train:51 - | SSIMLoss loss: 0.0029 |
+2024-11-11 20:15:18.685 | INFO     | util.train:train:54 - | Start epoch:2 Testing
+2024-11-11 20:16:16.209 | INFO     | util.train:train:57 - | loss: 1.89 |
+2024-11-11 20:16:16.209 | INFO     | util.train:train:57 - | auc: 1.00 |
+2024-11-11 20:16:16.209 | INFO     | util.train:train:57 - | accuracy: 1.00 |
+2024-11-11 20:16:16.209 | INFO     | util.train:train:57 - | precision: 1.00 |
+2024-11-11 20:16:16.209 | INFO     | util.train:train:57 - | f1: 1.00 |
+2024-11-11 20:16:16.210 | INFO     | util.train:train:57 - | threshold: 443.40 |
+2024-11-11 20:16:16.210 | INFO     | model.utils:update:1624 - Updating embeddings...
+2024-11-11 20:16:16.210 | STATUS   | model.utils:update:1628 - threshold: 20.0
+2024-11-11 20:16:16.211 | STATUS   | model.utils:update:1629 - Updated 90 memory items
+2024-11-11 20:16:16.211 | STATUS   | model.utils:update:1630 - Update item 15 recent feature count 540013 max distance 11379.8125
+2024-11-11 20:16:16.217 | STATUS   | model.utils:update:1633 - Max recent feature count: 540013
+2024-11-11 20:16:16.223 | STATUS   | model.utils:update:1634 - Max max distance: 18419.859375
+2024-11-11 20:16:16.249 | INFO     | model.utils:update:1624 - Updating embeddings...
+2024-11-11 20:16:16.250 | STATUS   | model.utils:update:1628 - threshold: 40.0
+2024-11-11 20:16:16.250 | STATUS   | model.utils:update:1629 - Updated 114 memory items
+2024-11-11 20:16:16.250 | STATUS   | model.utils:update:1630 - Update item 79 recent feature count 112772 max distance 3715.5234375
+2024-11-11 20:16:16.256 | STATUS   | model.utils:update:1633 - Max recent feature count: 112772
+2024-11-11 20:16:16.263 | STATUS   | model.utils:update:1634 - Max max distance: 11229.5751953125
+2024-11-11 20:16:16.293 | INFO     | model.utils:update:1624 - Updating embeddings...
+2024-11-11 20:16:16.294 | STATUS   | model.utils:update:1628 - threshold: 160.0
+2024-11-11 20:16:16.294 | STATUS   | model.utils:update:1629 - Updated 119 memory items
+2024-11-11 20:16:16.294 | STATUS   | model.utils:update:1630 - Update item 32 recent feature count 22255 max distance 5575.2236328125
+2024-11-11 20:16:16.300 | STATUS   | model.utils:update:1633 - Max recent feature count: 22255
+2024-11-11 20:16:16.313 | STATUS   | model.utils:update:1634 - Max max distance: 6029.3837890625
+2024-11-11 20:16:16.334 | INFO     | util.train:train:24 - | start epoch:3 train model
+2024-11-11 20:16:41.569 | INFO     | util.train:train:49 - | epoch:3 train loss: 1.7404 |
+2024-11-11 20:16:41.569 | INFO     | util.train:train:51 - | TopoloyLoss loss: 0.0015 |
+2024-11-11 20:16:41.569 | INFO     | util.train:train:51 - | SSIMLoss loss: 0.0029 |
+2024-11-11 20:16:41.570 | INFO     | util.train:train:54 - | Start epoch:3 Testing
